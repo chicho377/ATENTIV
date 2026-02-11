@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATENTIV - Landing Page Prototipo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #2D3142;
+        }
+        
+        /* HEADER */
+        .header {
+            background: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            color: #6C63FF;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #2D3142;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #6C63FF;
+        }
+        
+        .cta-button {
+            background: #6C63FF;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(108, 99, 255, 0.3);
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #6C63FF 0%, #4ECDC4 100%);
+            padding: 100px 40px;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #6C63FF;
+            padding: 18px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 18px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #6C63FF;
+        }
+        
+        /* FEATURES */
+        .features {
+            padding: 80px 40px;
+            background: #F5F6FA;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            color: #2D3142;
+        }
+        
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2D3142;
+        }
+        
+        .feature-desc {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* PRODUCTS */
+        .products {
+            padding: 80px 40px;
+            background: white;
+        }
+        
+        .products-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        
+        .product-card {
+            border: 3px solid #E8E7FF;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            border-color: #6C63FF;
+            box-shadow: 0 15px 40px rgba(108, 99, 255, 0.2);
+        }
+        
+        .product-card.featured {
+            border-color: #6C63FF;
+            background: linear-gradient(135deg, #E8E7FF 0%, #D4F4F4 50%);
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: #FFE66D;
+            color: #2D3142;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .product-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2D3142;
+        }
+        
+        .product-price {
+            font-size: 48px;
+            font-weight: 900;
+            color: #6C63FF;
+            margin-bottom: 30px;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .product-features li {
+            padding: 10px 0;
+            color: #666;
+            display: flex;
+            align-items: start;
+        }
+        
+        .product-features li:before {
+            content: '✓';
+            color: #4ECDC4;
+            font-weight: 900;
+            margin-right: 10px;
+        }
+        
+        .buy-button {
+            background: #6C63FF;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .buy-button:hover {
+            background: #4ECDC4;
+            transform: translateY(-2px);
+        }
+        
+        /* TESTIMONIALS */
+        .testimonials {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #E8E7FF 0%, #D4F4F4 100%);
+        }
+        
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2D3142;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            color: #6C63FF;
+        }
+        
+        /* CTA SECTION */
+        .cta-section {
+            padding: 100px 40px;
+            background: #6C63FF;
+            text-align: center;
+            color: white;
+        }
+        
+        .cta-section h2 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 22px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: #2D3142;
+            color: white;
+            padding: 60px 40px 30px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .products-grid, .features-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">ATENTIV</div>
+            <ul class="nav-links">
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <a href="#comprar" class="cta-button">Comprar Ahora</a>
+        </nav>
+    </header>
+    
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tu espacio de trabajo, optimizado</h1>
+            <p>Herramientas sensoriales y gestión de ruido diseñadas para mejorar tu concentración y bienestar</p>
+            <div class="hero-buttons">
+                <a href="#productos" class="btn-primary">Ver Kits</a>
+                <a href="#nosotros" class="btn-secondary">Conocer Más</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FEATURES -->
+    <section class="features" id="nosotros">
+        <h2 class="section-title">¿Por qué ATENTIV?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">Personalizado</h3>
+                <p class="feature-desc">Cada kit está diseñado para adaptarse a tus necesidades específicas de concentración y manejo sensorial.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🇨🇷</div>
+                <h3 class="feature-title">100% Costarricense</h3>
+                <p class="feature-desc">Marca local con atención personalizada y entrega rápida en todo San José.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3 class="feature-title">Acompañamiento</h3>
+                <p class="feature-desc">No solo vendemos productos, te acompañamos con consultoría y seguimiento continuo.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- PRODUCTS -->
+    <section class="products" id="productos">
+        <h2 class="section-title">Nuestros Kits</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <h3 class="product-name">Kit Básico</h3>
+                <div class="product-price">₡25,000</div>
+                <ul class="product-features">
+                    <li>3 fidgets discretos</li>
+                    <li>Pelota de estrés</li>
+                    <li>Tapones de oído</li>
+                    <li>Guía de uso</li>
+                </ul>
+                <a href="#" class="buy-button">Comprar</a>
+            </div>
+            
+            <div class="product-card featured">
+                <div class="featured-badge">⭐ Más Popular</div>
+                <h3 class="product-name">Kit Profesional</h3>
+                <div class="product-price">₡45,000</div>
+                <ul class="product-features">
+                    <li>Todo del Kit Básico</li>
+                    <li>Auriculares cancelación ruido</li>
+                    <li>5 herramientas adicionales</li>
+                    <li>Consultoría 1 hora</li>
+                    <li>Seguimiento 1 mes</li>
+                </ul>
+                <a href="#" class="buy-button">Comprar</a>
+            </div>
+            
+            <div class="product-card">
+                <h3 class="product-name">Kit Premium</h3>
+                <div class="product-price">₡80,000</div>
+                <ul class="product-features">
+                    <li>Todo del Kit Pro</li>
+                    <li>Evaluación del espacio</li>
+                    <li>Plan personalizado</li>
+                    <li>Herramientas premium</li>
+                    <li>Seguimiento 3 meses</li>
+                </ul>
+                <a href="#" class="buy-button">Comprar</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonios">
+        <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <p class="testimonial-text">"Los fidgets me ayudan a mantener el enfoque durante reuniones largas. Ya no necesito levantarme cada 10 minutos."</p>
+                <p class="testimonial-author">— Ana M., Diseñadora</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"Los auriculares de cancelación de ruido fueron un cambio total. Ahora puedo trabajar desde casa sin distracciones."</p>
+                <p class="testimonial-author">— Carlos R., Programador</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"La consultoría personalizada me ayudó a entender qué herramientas necesitaba. El seguimiento es excelente."</p>
+                <p class="testimonial-author">— Laura S., Estudiante</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>¿Listo para optimizar tu espacio?</h2>
+        <p>Empieza hoy y descubre la diferencia</p>
+        <a href="#productos" class="btn-primary">Ver Kits Disponibles</a>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ATENTIV</h3>
+                <p>Herramientas para tu mejor espacio de trabajo</p>
+            </div>
+            <div class="footer-section">
+                <h3>Productos</h3>
+                <ul>
+                    <li><a href="#">Kit Básico</a></li>
+                    <li><a href="#">Kit Profesional</a></li>
+                    <li><a href="#">Kit Premium</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Empresa</h3>
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>San José, Costa Rica</p>
+                <p>info@atentiv.cr</p>
+                <p>+506 1234-5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ATENTIV. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
